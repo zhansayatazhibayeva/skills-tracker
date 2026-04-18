@@ -3,6 +3,8 @@ import { skills } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { eq } from "drizzle-orm";
 import { createSession } from "@/app/actions/session-actions";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 export default async function NewSessionPage() {
   const user = await requireUser();
@@ -39,7 +41,6 @@ export default async function NewSessionPage() {
             ))}
           </select>
         </div>
-
         <div className="space-y-2">
           <label htmlFor="title" className="text-sm font-medium">
             Session title
@@ -53,7 +54,6 @@ export default async function NewSessionPage() {
             className="w-full rounded-lg border px-3 py-2"
           />
         </div>
-
         <div className="space-y-2">
           <label htmlFor="durationMinutes" className="text-sm font-medium">
             Duration (minutes)
@@ -67,7 +67,6 @@ export default async function NewSessionPage() {
             className="w-full rounded-lg border px-3 py-2"
           />
         </div>
-
         <div className="space-y-2">
           <label htmlFor="practicedAt" className="text-sm font-medium">
             Practice date
@@ -80,7 +79,6 @@ export default async function NewSessionPage() {
             className="w-full rounded-lg border px-3 py-2"
           />
         </div>
-
         <div className="space-y-2">
           <label htmlFor="notes" className="text-sm font-medium">
             Notes
@@ -93,7 +91,6 @@ export default async function NewSessionPage() {
             className="w-full rounded-lg border px-3 py-2"
           />
         </div>
-
         <button
           type="submit"
           className="rounded-lg border px-4 py-2 font-medium"

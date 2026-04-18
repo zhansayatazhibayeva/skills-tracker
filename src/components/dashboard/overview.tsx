@@ -10,11 +10,36 @@ type Skill = {
   progress: number;
 };
 
-type OverviewProps = {
-  skills: Skill[];
+type UserSession = {
+  id: string;
+  skill: string;
+  activity: string;
+  durationMinutes: number;
+  practicedAt: Date | string;
 };
 
-export default function Overview({ skills }: OverviewProps) {
+type OverviewProps = {
+  skills: Skill[];
+  userSessions: UserSession[];
+};
+
+export default function Overview({ skills, userSessions }: OverviewProps) {
+  const totalSessions = userSessions.length;
+
+  const totalMinutes = userSessions.reduce(
+    (sum, session) => sum + session.durationMinutes,
+    0,
+  );
+
+  const totalHours = Math.floor(totalMinutes / 60);
+
+  const recentSessions = userSessions.slice(0, 5).map((session) => ({
+    id: session.id,
+    skill: session.skill,
+    activity: session.activity,
+    date: formatSessionDate(session.practicedAt),
+  }));
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <section className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -34,6 +59,7 @@ export default function Overview({ skills }: OverviewProps) {
         >
           Add Skill
         </Link>
+
         <Link
           href="/sessions/new"
           className="rounded-lg border px-4 py-2 text-sm font-medium"
@@ -43,7 +69,12 @@ export default function Overview({ skills }: OverviewProps) {
       </section>
 
       <section className="mt-8">
-        <StatsCards totalSkills={skills.length} />
+        <StatsCards
+          totalSkills={skills.length}
+          totalSessions={totalSessions}
+          totalHours={totalHours}
+          currentStreak={0}
+        />
       </section>
 
       <section className="mt-10">
@@ -68,8 +99,27 @@ export default function Overview({ skills }: OverviewProps) {
       </section>
 
       <section className="mt-10">
-        <RecentSessions />
+        <RecentSessions sessions={recentSessions} />
       </section>
     </main>
   );
+}
+
+function formatSessionDate(date: Date | string) {
+  const sessionDate = new Date(date);
+  const today = new Date();
+
+  const diffMs =
+    new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() -
+    new Date(
+      sessionDate.getFullYear(),
+      sessionDate.getMonth(),
+      sessionDate.getDate(),
+    ).getTime();
+
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffDays === 0) return "Today";
+  if (diffDays === 1) return "Yesterday";
+  return `${diffDays} days ago`;
 }

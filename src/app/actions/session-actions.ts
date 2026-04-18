@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db/index";
 import { requireUser } from "@/lib/auth";
@@ -51,4 +52,5 @@ export async function createSession(formData: FormData) {
   });
 
   revalidatePath("/dashboard");
+  redirect("/dashboard");
 }

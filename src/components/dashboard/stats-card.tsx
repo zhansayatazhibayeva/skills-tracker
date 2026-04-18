@@ -1,13 +1,21 @@
 type StatsCardsProps = {
   totalSkills: number;
+  totalSessions: number;
+  totalHours: number;
+  currentStreak: number;
 };
 
-export default function StatsCards({ totalSkills }: StatsCardsProps) {
+export default function StatsCards({
+  totalSkills,
+  totalSessions,
+  totalHours,
+  currentStreak,
+}: StatsCardsProps) {
   const stats = [
     { label: "Total Skills", value: String(totalSkills) },
-    { label: "Practice Sessions", value: "0" },
-    { label: "Current Streak", value: "0 days" },
-    { label: "Hours Practiced", value: "0h" },
+    { label: "Practice Sessions", value: String(totalSessions) },
+    { label: "Current Streak", value: `${currentStreak} days` },
+    { label: "Hours Practiced", value: `${totalHours}h` },
   ];
 
   return (
